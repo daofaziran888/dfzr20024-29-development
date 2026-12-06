@@ -75,7 +75,7 @@
         <h3>登记{{ meta.entity }}</h3>
         <label v-for="field in meta.fields" :key="field" class="create-field">
           <span>{{ field }}</span>
-          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="meta.fields.slice(0, 3).includes(field)" />
+          <input v-model="createValues[field]" :data-testid="`create-${field}`" :required="isRequiredField(field)" />
         </label>
         <div class="page-actions">
           <button class="btn" type="button" @click="showCreate = false">取消</button>
@@ -115,6 +115,12 @@ const filterFields = meta.fields.slice(0, 3)
 const showCreate = ref(false)
 const creating = ref(false)
 const createValues = ref<Record<string, string>>({})
+const serverFields = new Set(meta.serverFields ?? [])
+
+function isRequiredField(field: string): boolean {
+  // 后端生成的单号等字段不要求手填；其余前三个字段沿用通用必填约定。
+  return !serverFields.has(field) && meta.fields.slice(0, 3).includes(field)
+}
 const stats = computed(() => [
   { label: meta.metrics[0], value: total.value },
   { label: meta.metrics[1], value: rows.value.filter((row) => row.status === meta.statuses[1]).length },

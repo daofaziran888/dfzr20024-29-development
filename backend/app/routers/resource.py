@@ -14,6 +14,16 @@ from app.services import service_for
 router = APIRouter(prefix="/api", tags=["业务资源"])
 
 
+def _csv_cell(value: Any) -> Any:
+    """CSV 单元格规范化：列表转顿号文本，并对公式注入字符加前导单引号。"""
+    if isinstance(value, (list, tuple)):
+        value = "、".join(str(item) for item in value)
+    text = str(value if value is not None else "")
+    if text.startswith(("=", "+", "-", "@")):
+        return "'" + text
+    return value
+
+
 def require_service(module: str):
     service = service_for(module)
     if service is None:
@@ -64,7 +74,7 @@ def export_entries(
         values = [item.get("id"), *(item.get(field, "") for field in service.LIST_FIELDS),
                   item.get("status", "")]
         writer.writerow([
-            "'" + str(value) if str(value or "").startswith(("=", "+", "-", "@")) else value
+            _csv_cell(value)
             for value in values
         ])
     return StreamingResponse(

@@ -19,6 +19,8 @@ export type ModuleMeta = {
   actionTargets: Record<string, string>
   hold?: { action: string; source: string; match_field: string; source_status: string; message: string } | null
   metrics: string[]
+  /** 由后端生成的字段（如单号），登记表单不要求手填。 */
+  serverFields?: string[]
 }
 
 export type PageResult = {

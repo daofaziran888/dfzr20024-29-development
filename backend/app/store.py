@@ -59,7 +59,12 @@ class Store:
         active = self.active.get()
         if active:
             db, current, records = active
-            return records if module == current else self.read(db, module)
+            if module == current:
+                return records
+            # 事务内读取其他模块：只读连接必须即时关闭，否则残留的锁会让
+            # 该模块后续的 BEGIN IMMEDIATE 拿不到写锁（database is locked）。
+            with closing(self.connect()) as read_db:
+                return self.read(read_db, module)
         with closing(self.connect()) as db:
             return self.read(db, module)
 

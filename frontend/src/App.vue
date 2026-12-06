@@ -5,8 +5,7 @@
       <nav class="nav-list">
         <RouterLink v-for="item in navItems" :key="item.path" :to="item.path" class="nav-item">
           {{ item.label }}
-        </RouterLink>
-      </nav>
+        </RouterLink>      </nav>
     </aside>
     <main class="app-main">
       <header class="app-head">
@@ -18,5 +17,5 @@
 </template>
 
 <script setup lang="ts">
-const navItems = [{ label: "运营概览", path: "/" }, { label: "古籍登记", path: "/book" }, { label: "修复工序", path: "/restore" }, { label: "纸页检测", path: "/paper_test" }, { label: "扫描批次", path: "/scan_batch" }, { label: "版本比对", path: "/version_diff" }, { label: "库房管理", path: "/storage" }, { label: "调阅记录", path: "/lend" }, { label: "专家鉴定", path: "/expert" }, { label: "损坏报告", path: "/damage" }, { label: "数字发布", path: "/publish" }, { label: "编目扩展", path: "/catalog" }, { label: "读者反馈", path: "/feedback" }, { label: "经费项目", path: "/grant" }, { label: "展览策划", path: "/exhibit" }, { label: "保险登记", path: "/insurance" }, { label: "释读记录", path: "/transcript" }, { label: "温湿度监控", path: "/temp_monitor" }, { label: "缩微拍摄", path: "/microfilm" }, { label: "装帧修复", path: "/bind_repair" }, { label: "应急方案", path: "/emergency" }]
+const navItems = [{ label: "运营概览", path: "/" }, { label: "库房环境核对", path: "/environment" }, { label: "古籍登记", path: "/book" }, { label: "修复工序", path: "/restore" }, { label: "纸页检测", path: "/paper_test" }, { label: "扫描批次", path: "/scan_batch" }, { label: "版本比对", path: "/version_diff" }, { label: "库房管理", path: "/storage" }, { label: "调阅记录", path: "/lend" }, { label: "专家鉴定", path: "/expert" }, { label: "损坏报告", path: "/damage" }, { label: "数字发布", path: "/publish" }, { label: "编目扩展", path: "/catalog" }, { label: "读者反馈", path: "/feedback" }, { label: "经费项目", path: "/grant" }, { label: "展览策划", path: "/exhibit" }, { label: "保险登记", path: "/insurance" }, { label: "释读记录", path: "/transcript" }, { label: "温湿度监控", path: "/temp_monitor" }, { label: "环境复测交接单", path: "/temp_retest" }, { label: "移库环境核验", path: "/storage_move" }, { label: "缩微拍摄", path: "/microfilm" }, { label: "装帧修复", path: "/bind_repair" }, { label: "应急方案", path: "/emergency" }]
 </script>

@@ -18,7 +18,7 @@ def test_health():
     data = resp.json()
     assert data["ok"] is True
     assert data["app"] == "古籍数字化修复管理平台"
-    assert data["modules"] == 20
+    assert data["modules"] == 22
 
 
 def test_overview_has_cards():
@@ -27,7 +27,7 @@ def test_overview_has_cards():
     assert resp.status_code == 200
     data = resp.json()
     assert len(data["cards"]) == 4
-    assert len(data["modules"]) == 20
+    assert len(data["modules"]) == 22
 
 
 def test_create_book_with_future_year_rejected():

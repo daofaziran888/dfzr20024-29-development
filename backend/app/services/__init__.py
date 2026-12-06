@@ -19,6 +19,8 @@ from app.services.exhibit import ExhibitService
 from app.services.insurance import InsuranceService
 from app.services.transcript import TranscriptService
 from app.services.temp_monitor import TempMonitorService
+from app.services.temp_retest import TempRetestService
+from app.services.storage_move import StorageMoveService
 from app.services.microfilm import MicrofilmService
 from app.services.bind_repair import BindRepairService
 from app.services.emergency import EmergencyService
@@ -41,6 +43,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "insurance": InsuranceService(),
     "transcript": TranscriptService(),
     "temp_monitor": TempMonitorService(),
+    "temp_retest": TempRetestService(),
+    "storage_move": StorageMoveService(),
     "microfilm": MicrofilmService(),
     "bind_repair": BindRepairService(),
     "emergency": EmergencyService(),
